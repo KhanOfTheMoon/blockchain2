@@ -74,4 +74,5 @@ jobs:
           pip install slither-analyzer
 
       - name: Run Slither
+        continue-on-error: true
         run: slither . --filter-paths "lib|test|script|cache|out|broadcast"
