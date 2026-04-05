@@ -10,6 +10,7 @@ on:
 env:
   FOUNDRY_PROFILE: ci
 
+  
 jobs:
   foundry:
     name: Foundry Build and Test
