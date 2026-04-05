@@ -1,0 +1,16 @@
+flowchart LR
+    A[User deposits collateral] --> B[Collateral balance increases]
+    B --> C{Borrow request <= 75% LTV?}
+    C -- No --> D[Revert borrow]
+    C -- Yes --> E[Debt issued to user]
+    E --> F[Interest accrues over time]
+    F --> G{Repay debt?}
+    G -- Partial --> H[Debt reduced]
+    G -- Full --> I[Debt cleared]
+    H --> J{Withdraw collateral requested}
+    I --> J
+    J -- Health factor > 1 --> K[Withdraw allowed]
+    J -- Health factor <= 1 --> L[Revert withdraw]
+    F --> M{Health factor < 1?}
+    M -- Yes --> N[Third party liquidates]
+    N --> O[Liquidator repays debt and receives collateral + bonus]

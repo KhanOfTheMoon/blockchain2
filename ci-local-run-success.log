@@ -1,0 +1,186 @@
+Smart Contract CI local simulation - 2026-04-05T19:19:51
+
+[Stage] Forge version
+forge Version: 1.6.0-v1.6.0-rc1
+Commit SHA: b272ce3366987406406e9eb1b82596653a3ad628
+Build Timestamp: 2026-01-22T15:23:42.262041000Z (1769095422)
+Build Profile: dist
+
+
+[Stage] Forge build --sizes
+No files changed, compilation skipped
+
+???---------------+------------------+-------------------+--------------------+---------------------???
+| Contract      | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++=================================================================================================+
+| AMM           | 5,628            | 12,693            | 18,948             | 36,459              |
+|---------------+------------------+-------------------+--------------------+---------------------|
+| ERC20Mintable | 3,516            | 4,942             | 21,060             | 44,210              |
+|---------------+------------------+-------------------+--------------------+---------------------|
+| LPToken       | 4,268            | 5,991             | 20,308             | 43,161              |
+|---------------+------------------+-------------------+--------------------+---------------------|
+| LendingPool   | 7,715            | 8,549             | 16,861             | 40,603              |
+|---------------+------------------+-------------------+--------------------+---------------------|
+| SimpleToken   | 3,766            | 5,262             | 20,810             | 43,890              |
+|---------------+------------------+-------------------+--------------------+---------------------|
+| TokenA        | 3,516            | 4,538             | 21,060             | 44,614              |
+|---------------+------------------+-------------------+--------------------+---------------------|
+| TokenB        | 3,516            | 4,538             | 21,060             | 44,614              |
+???---------------+------------------+-------------------+--------------------+---------------------???
+
+
+
+[Stage] Forge test --no-match-contract MainnetForkTest --gas-report -vvv
+No files changed, compilation skipped
+
+Ran 19 tests for test/AMM.t.sol:AMMTest
+[PASS] testAddLiquidityEmitsEvent() (gas: 267919)
+[PASS] testAddLiquidityFirstProviderMintsSqrtK() (gas: 285325)
+[PASS] testAddLiquidityRevertsForSingleSidedOrNonProportional() (gas: 300746)
+[PASS] testAddLiquidityRevertsForZeroAmounts() (gas: 33557)
+[PASS] testAddLiquiditySubsequentProviderMintsProportionalLP() (gas: 420705)
+[PASS] testFuzz_SwapAToB(uint256) (runs: 256, ??: 407733, ~: 408229)
+[PASS] testGetAmountOutMatchesExpectedFormula() (gas: 8336)
+[PASS] testKNonDecreasingAfterSwapBecauseOfFee() (gas: 383141)
+[PASS] testLargeSwapHasHighPriceImpact() (gas: 377374)
+[PASS] testRemoveLiquidityEmitsEvent() (gas: 359207)
+[PASS] testRemoveLiquidityFull() (gas: 348463)
+[PASS] testRemoveLiquidityPartial() (gas: 376638)
+[PASS] testRemoveLiquidityRevertsForZeroLp() (gas: 33102)
+[PASS] testSwapAToB() (gas: 370758)
+[PASS] testSwapBToA() (gas: 370740)
+[PASS] testSwapEmitsEvent() (gas: 383890)
+[PASS] testSwapRevertsForInvalidToken() (gas: 292795)
+[PASS] testSwapRevertsForZeroAmount() (gas: 295062)
+[PASS] testSwapRevertsWhenOutputBelowMin() (gas: 300907)
+Suite result: ok. 19 passed; 0 failed; 0 skipped; finished in 61.88ms (70.84ms CPU time)
+
+Ran 12 tests for test/LendingPool.t.sol:LendingPoolTest
+[PASS] testBorrowExceedingLtvReverts() (gas: 154596)
+[PASS] testBorrowWithZeroCollateralReverts() (gas: 35058)
+[PASS] testBorrowWithinLtv() (gas: 242456)
+[PASS] testDepositUpdatesUserPosition() (gas: 126575)
+[PASS] testFullRepayWithOversizedAmount() (gas: 263425)
+[PASS] testInterestAccrualOverTime() (gas: 310306)
+[PASS] testLiquidationAfterPriceDrop() (gas: 407734)
+[PASS] testLiquidationOnHealthyPositionReverts() (gas: 256725)
+[PASS] testPartialRepay() (gas: 294870)
+[PASS] testWithdrawWhileHavingDebtWithinHealthFactor() (gas: 289480)
+[PASS] testWithdrawWithOutstandingDebtUnsafeReverts() (gas: 253170)
+[PASS] testWithdrawWithoutDebt() (gas: 168076)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 61.86ms (7.62ms CPU time)
+
+Ran 14 tests for test/SimpleToken.t.sol:SimpleTokenTest
+[PASS] testApproveSetsAllowance() (gas: 64466)
+[PASS] testFuzz_Transfer(uint256) (runs: 256, ??: 90731, ~: 90725)
+[PASS] testFuzz_TransferRevertsWhenAmountExceedsBalance(uint256) (runs: 256, ??: 50028, ~: 49451)
+[PASS] testInitialMetadata() (gas: 39890)
+[PASS] testMintByOwner() (gas: 71441)
+[PASS] testMintRevertsForNonOwner() (gas: 35791)
+[PASS] testMintRevertsForZeroAddress() (gas: 30763)
+[PASS] testTransfer() (gas: 79840)
+[PASS] testTransferFromRevertsForInsufficientAllowance() (gas: 90080)
+[PASS] testTransferFromRevertsForInsufficientBalance() (gas: 97949)
+[PASS] testTransferFromUpdatesAllowance() (gas: 129672)
+[PASS] testTransferFromWithAllowance() (gas: 152501)
+[PASS] testTransferRevertsForInsufficientBalance() (gas: 38275)
+[PASS] testTransferRevertsToZeroAddress() (gas: 33652)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 417.07ms (93.79ms CPU time)
+
+Ran 2 tests for test/SimpleToken.invariant.t.sol:SimpleTokenInvariantTest
+[PASS] invariant_NoAddressHasMoreThanTotalSupply() (runs: 128, calls: 4096, reverts: 0)
+
+???--------------+-----------------+-------+---------+----------???
+| Contract     | Selector        | Calls | Reverts | Discards |
++=============================================================+
+| TokenHandler | transferBetween | 4096  | 0       | 0        |
+???--------------+-----------------+-------+---------+----------???
+
+[PASS] invariant_TotalSupplyConstantAfterTransfers() (runs: 128, calls: 4096, reverts: 0)
+
+???--------------+-----------------+-------+---------+----------???
+| Contract     | Selector        | Calls | Reverts | Discards |
++=============================================================+
+| TokenHandler | transferBetween | 4096  | 0       | 0        |
+???--------------+-----------------+-------+---------+----------???
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 600.29ms (1.01s CPU time)
+
+???--------------------------+-----------------+--------+--------+--------+---------???
+| src/AMM.sol:AMM Contract |                 |        |        |        |         |
++=================================================================================+
+| Deployment Cost          | Deployment Size |        |        |        |         |
+|--------------------------+-----------------+--------+--------+--------+---------|
+| 2300851                  | 12757           |        |        |        |         |
+|--------------------------+-----------------+--------+--------+--------+---------|
+|                          |                 |        |        |        |         |
+|--------------------------+-----------------+--------+--------+--------+---------|
+| Function Name            | Min             | Avg    | Median | Max    | # Calls |
+|--------------------------+-----------------+--------+--------+--------+---------|
+| addLiquidity             | 22074           | 254894 | 257228 | 257228 | 275     |
+|--------------------------+-----------------+--------+--------+--------+---------|
+| getAmountOut             | 2150            | 2150   | 2150   | 2150   | 2       |
+|--------------------------+-----------------+--------+--------+--------+---------|
+| lpToken                  | 658             | 658    | 658    | 658    | 19      |
+|--------------------------+-----------------+--------+--------+--------+---------|
+| removeLiquidity          | 21653           | 68066  | 80554  | 89504  | 4       |
+|--------------------------+-----------------+--------+--------+--------+---------|
+| reserveA                 | 2512            | 2512   | 2512   | 2512   | 521     |
+|--------------------------+-----------------+--------+--------+--------+---------|
+| reserveB                 | 2470            | 2470   | 2470   | 2470   | 521     |
+|--------------------------+-----------------+--------+--------+--------+---------|
+| swap                     | 22516           | 81431  | 82099  | 82119  | 265     |
+???--------------------------+-----------------+--------+--------+--------+---------???
+
+???----------------------------------+-----------------+------+--------+------+---------???
+| src/LPToken.sol:LPToken Contract |                 |      |        |      |         |
++=====================================================================================+
+| Deployment Cost                  | Deployment Size |      |        |      |         |
+|----------------------------------+-----------------+------+--------+------+---------|
+| 0                                | 6215            |      |        |      |         |
+|----------------------------------+-----------------+------+--------+------+---------|
+|                                  |                 |      |        |      |         |
+|----------------------------------+-----------------+------+--------+------+---------|
+| Function Name                    | Min             | Avg  | Median | Max  | # Calls |
+|----------------------------------+-----------------+------+--------+------+---------|
+| balanceOf                        | 2824            | 2824 | 2824   | 2824 | 4       |
+|----------------------------------+-----------------+------+--------+------+---------|
+| totalSupply                      | 2470            | 2470 | 2470   | 2470 | 279     |
+???----------------------------------+-----------------+------+--------+------+---------???
+
+???------------------------------------------+-----------------+--------+--------+--------+---------???
+| src/LendingPool.sol:LendingPool Contract |                 |        |        |        |         |
++=================================================================================================+
+| Deployment Cost                          | Deployment Size |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| 1769428                                  | 8677            |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+|                                          |                 |        |        |        |         |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| Function Name                            | Min             | Avg    | Median | Max    | # Calls |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| borrow                                   | 23966           | 101348 | 116885 | 116885 | 10      |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| borrowedWithInterest                     | 5277            | 10680  | 10680  | 16084  | 2       |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| deposit                                  | 87971           | 87971  | 87971  | 87971  | 11      |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| getPosition                              | 5502            | 9693   | 9693   | 13885  | 8       |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| liquidate                                | 35659           | 74012  | 74012  | 112366 | 2       |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| repay                                    | 51904           | 57261  | 57781  | 62099  | 3       |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| setPrices                                | 30919           | 30919  | 30919  | 30919  | 1       |
+|------------------------------------------+-----------------+--------+--------+--------+---------|
+| withdraw                                 | 35408           | 50969  | 56788  | 60711  | 3       |
+???------------------------------------------+-----------------+--------+--------+--------+---------???
+
+
+Ran 4 test suites in 638.12ms (1.14s CPU time): 47 tests passed, 0 failed, 0 skipped (47 total tests)
+
+
+[Stage] Slither analysis
+
+
+Result: SUCCESS
